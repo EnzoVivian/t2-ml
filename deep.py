@@ -31,8 +31,6 @@ class EmbeddingMatcher:
         self.product_ids = [p.product_id for p in catalog]
         self.model = SentenceTransformer(model_name)
 
-        # e5 espera o prefixo "passage:" para documentos.
-        # Normalizamos o texto antes para reduzir ruido de embalagem.
         passages = [f"passage: {normalize(p.text)}" for p in catalog]
         self.catalog_emb = self.model.encode(
             passages,
@@ -47,7 +45,6 @@ class EmbeddingMatcher:
         q_emb = self.model.encode(
             q, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False
         )
-        # embeddings normalizados -> dot product = cosseno
         scores = self.catalog_emb @ q_emb
         ranked = np.argsort(-scores)[:k]
         return [(self.product_ids[i], float(scores[i])) for i in ranked]

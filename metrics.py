@@ -15,8 +15,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 NO_MATCH = "NO_MATCH"
-
-
 @dataclass
 class EvalResult:
     p_at_1: float
@@ -32,7 +30,6 @@ class EvalResult:
 
 
 def _rank_of(gold: str, predictions: list[str], k: int = 5) -> int:
-    """Posicao 1-based do gold dentro do top-k; 0 se nao aparecer."""
     for i, pid in enumerate(predictions[:k], start=1):
         if pid == gold:
             return i
@@ -44,11 +41,7 @@ def evaluate(
     predictions: list[list[str]],
     k: int = 5,
 ) -> EvalResult:
-    """
-    golds:        lista de product_ids corretos (um por query)
-    predictions:  lista de listas ranqueadas de product_ids (top-k)
-    """
-    assert len(golds) == len(predictions), "golds e predictions com tamanhos diferentes"
+    assert len(golds) == len(predictions)
 
     n = len(golds)
     hits_at_1 = 0
@@ -72,11 +65,10 @@ def evaluate(
 
 
 if __name__ == "__main__":
-    # exemplo do enunciado: posicoes 1, 3, 2 -> MRR ~= 0.61
     golds = ["A", "B", "C"]
     preds = [
-        ["A", "x", "y", "z", "w"],          # pos 1
-        ["x", "y", "B", "z", "w"],          # pos 3
-        ["x", "C", "y", "z", "w"],          # pos 2
+        ["A", "x", "y", "z", "w"],
+        ["x", "y", "B", "z", "w"],
+        ["x", "C", "y", "z", "w"],
     ]
     print(evaluate(golds, preds))

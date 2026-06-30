@@ -23,7 +23,7 @@ class Product:
 @dataclass
 class Query:
     text: str
-    matched_id: str  # "" quando nao anotado
+    matched_id: str
 
 
 def load_catalog(path: str | Path = DATA_DIR / "catalog.csv") -> list[Product]:

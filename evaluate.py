@@ -110,7 +110,6 @@ def main() -> None:
         results["Embeddings (Deep Learning)"] = run_approach(
             "Abordagem 2 - Embeddings", matcher, queries, products, args.k, args.examples)
 
-    # tabela comparativa
     if len(results) > 1:
         print("\n" + "=" * 78)
         print("TABELA COMPARATIVA")

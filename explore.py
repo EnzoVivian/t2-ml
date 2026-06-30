@@ -40,12 +40,10 @@ def main() -> None:
     print(f"Catalogo : {len(products)} produtos")
     print(f"Queries  : {len(queries)}")
 
-    # marcas
     brands = Counter(p.brand_name for p in products if p.brand_name)
     print(f"\nMarcas distintas: {len(brands)}")
     print(f"Top marcas: {_top(brands)}")
 
-    # tokens crus vs normalizados
     raw_tokens: Counter = Counter()
     norm_tokens: Counter = Counter()
     lengths = []
@@ -59,14 +57,12 @@ def main() -> None:
     print(f"\nTokens crus mais frequentes nas queries:\n  {_top(raw_tokens)}")
     print(f"\nTokens normalizados mais frequentes:\n  {_top(norm_tokens)}")
 
-    # distribuicao de tamanho
     if lengths:
         lengths.sort()
         avg = sum(lengths) / len(lengths)
         print(f"\nTamanho das queries (tokens normalizados): "
               f"min={lengths[0]} media={avg:.1f} max={lengths[-1]}")
 
-    # casos desafiadores: queries curtas ou que ficam vazias apos normalizar
     print("\nQueries potencialmente desafiadoras (<=1 token apos normalizar):")
     shown = 0
     for q in queries:

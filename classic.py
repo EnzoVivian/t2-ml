@@ -21,7 +21,6 @@ class BM25Matcher:
     def __init__(self, catalog: list[Product]):
         self.catalog = catalog
         self.product_ids = [p.product_id for p in catalog]
-        # corpus tokenizado (nome + marca, ja normalizado)
         self.corpus_tokens = [tokenize(p.text) for p in catalog]
         self.bm25 = BM25Okapi(self.corpus_tokens)
 
@@ -31,7 +30,6 @@ class BM25Matcher:
         if not query_tokens:
             return []
         scores = self.bm25.get_scores(query_tokens)
-        # indices ordenados por score desc
         ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
         top = ranked[:k]
         return [(self.product_ids[i], float(scores[i])) for i in top]
